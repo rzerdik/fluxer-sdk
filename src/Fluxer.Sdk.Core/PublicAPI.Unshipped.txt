@@ -1,5 +1,11 @@
 #nullable enable
 const Fluxer.Sdk.Snowflake.EpochMilliseconds = 1420070400000 -> long
+Fluxer.Sdk.Serialization.SnowflakeJsonConverter
+Fluxer.Sdk.Serialization.SnowflakeJsonConverter.SnowflakeJsonConverter() -> void
+override Fluxer.Sdk.Serialization.SnowflakeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Fluxer.Sdk.Snowflake
+override Fluxer.Sdk.Serialization.SnowflakeJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Fluxer.Sdk.Snowflake
+override Fluxer.Sdk.Serialization.SnowflakeJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Fluxer.Sdk.Snowflake value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Fluxer.Sdk.Serialization.SnowflakeJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter! writer, Fluxer.Sdk.Snowflake value, System.Text.Json.JsonSerializerOptions! options) -> void
 Fluxer.Sdk.Snowflake
 Fluxer.Sdk.Snowflake.CompareTo(Fluxer.Sdk.Snowflake other) -> int
 Fluxer.Sdk.Snowflake.CreatedAt.get -> System.DateTimeOffset

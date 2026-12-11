@@ -1,10 +1,13 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Text.Json.Serialization;
+using Fluxer.Sdk.Serialization;
 
 namespace Fluxer.Sdk;
 
 /// <summary>A Fluxer snowflake identifier: a 64-bit unsigned value whose upper 42 bits encode a creation timestamp.</summary>
 /// <param name="Value">The raw 64-bit identifier.</param>
+[JsonConverter(typeof(SnowflakeJsonConverter))]
 public readonly record struct Snowflake(ulong Value)
     : IComparable<Snowflake>, ISpanFormattable, IUtf8SpanFormattable, ISpanParsable<Snowflake>
 {
