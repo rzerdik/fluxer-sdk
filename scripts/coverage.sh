@@ -9,8 +9,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 threshold="${COVERAGE_THRESHOLD:-85}"
-# Both separators are listed so the filter works on Windows and Linux paths.
-source_filter="${COVERAGE_SOURCE_FILTER:-+*/src/*;+*\\src\\*}"
+# Library code under src/, minus test projects (src/*.Tests). Both separators are listed so the
+# filter works on Windows and Linux paths.
+source_filter="${COVERAGE_SOURCE_FILTER:-+*/src/*;+*\\src\\*;-*.Tests/*;-*.Tests\\*}"
 
 dotnet tool restore
 

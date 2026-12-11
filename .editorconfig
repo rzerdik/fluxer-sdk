@@ -96,11 +96,12 @@ dotnet_naming_rule.types_pascal.severity = warning
 # ConfigureAwait(false) is required in library code
 dotnet_diagnostic.CA2007.severity = warning
 
-[{tests,samples}/**.cs]
+# Test projects (src/*.Tests) and sample projects (src/*.Samples) live next to the libraries
+[src/*.{Tests,Samples}/**.cs]
 dotnet_diagnostic.CA2007.severity = none
 # Test methods and sample entry points need not carry the Async suffix
 dotnet_naming_rule.async_methods_suffix.severity = none
 
-[tests/**.cs]
+[src/*.Tests/**.cs]
 # Underscored test method names
 dotnet_diagnostic.CA1707.severity = none

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Fluxer.Sdk.Core/Fluxer.Sdk.Core.csproj" />
+  <Project Path="Fluxer.Sdk.Core.Tests/Fluxer.Sdk.Core.Tests.csproj" />
+</Solution>

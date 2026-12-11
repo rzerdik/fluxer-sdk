@@ -5,7 +5,8 @@
       "src": [
         {
           "src": "../src",
-          "files": [ "**/*.csproj" ]
+          "files": [ "**/*.csproj" ],
+          "exclude": [ "**/*.Tests.csproj", "**/bin/**", "**/obj/**" ]
         }
       ],
       "dest": "api",
