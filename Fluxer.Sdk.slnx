@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Fluxer.Sdk.Core/Fluxer.Sdk.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Fluxer.Sdk.Core.Tests/Fluxer.Sdk.Core.Tests.csproj" />
+  </Folder>
+</Solution>

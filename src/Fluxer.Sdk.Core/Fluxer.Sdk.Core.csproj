@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Fluxer.Sdk</RootNamespace>
+    <Description>Core primitives for the Fluxer .NET SDK.</Description>
+  </PropertyGroup>
+
+</Project>
