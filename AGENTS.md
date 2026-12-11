@@ -19,6 +19,7 @@ root            Fluxer.Sdk.slnx, global.json, Directory.Build.props, Directory.P
 ```
 
 Design: `docs/superpowers/specs/2026-12-11-fluxer-sdk-design.md`.
+Architecture decisions: [docs/adr/README.md](docs/adr/README.md).
 
 ## Commands
 
