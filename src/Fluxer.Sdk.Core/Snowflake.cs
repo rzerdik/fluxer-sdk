@@ -38,48 +38,31 @@ public readonly record struct Snowflake(ulong Value)
     /// <param name="s">The string to parse.</param>
     /// <returns>The parsed identifier.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="s"/> is <see langword="null"/>.</exception>
-    /// <exception cref="FormatException"><paramref name="s"/> is not a valid unsigned 64-bit decimal number.</exception>
-    public static Snowflake Parse(string s) => Parse(s, null);
-
-    /// <inheritdoc cref="Parse(string)"/>
-    /// <param name="s">The string to parse.</param>
-    /// <param name="provider">Ignored; parsing is always culture-invariant.</param>
-    public static Snowflake Parse(string s, IFormatProvider? provider)
+    /// <exception cref="FormatException"><paramref name="s"/> is not an unsigned 64-bit decimal number.</exception>
+    public static Snowflake Parse(string s)
     {
         ArgumentNullException.ThrowIfNull(s);
-        return Parse(s.AsSpan(), provider);
+        return Parse(s.AsSpan());
     }
 
-    /// <inheritdoc cref="Parse(string)"/>
+    /// <summary>Parses decimal snowflake characters.</summary>
     /// <param name="s">The characters to parse.</param>
-    /// <param name="provider">Ignored; parsing is always culture-invariant.</param>
-    public static Snowflake Parse(ReadOnlySpan<char> s, IFormatProvider? provider) =>
-        new(ulong.Parse(s, NumberStyles.None, CultureInfo.InvariantCulture));
+    /// <returns>The parsed identifier.</returns>
+    /// <exception cref="FormatException"><paramref name="s"/> is not an unsigned 64-bit decimal number.</exception>
+    public static Snowflake Parse(ReadOnlySpan<char> s) =>
+        TryParse(s, out var result) ? result : throw new FormatException("The value is not a valid snowflake.");
 
     /// <summary>Tries to parse a decimal snowflake string.</summary>
     /// <param name="s">The string to parse.</param>
     /// <param name="result">The parsed identifier when successful.</param>
     /// <returns><see langword="true"/> if parsing succeeded.</returns>
-    public static bool TryParse([NotNullWhen(true)] string? s, out Snowflake result) => TryParse(s, null, out result);
-
-    /// <inheritdoc cref="TryParse(string?, out Snowflake)"/>
-    /// <param name="s">The string to parse.</param>
-    /// <param name="provider">Ignored; parsing is always culture-invariant.</param>
-    /// <param name="result">The parsed identifier when successful.</param>
-    public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, out Snowflake result) =>
-        TryParse(s.AsSpan(), provider, out result);
+    public static bool TryParse([NotNullWhen(true)] string? s, out Snowflake result) => TryParse(s.AsSpan(), out result);
 
     /// <summary>Tries to parse decimal snowflake characters.</summary>
     /// <param name="s">The characters to parse.</param>
     /// <param name="result">The parsed identifier when successful.</param>
     /// <returns><see langword="true"/> if parsing succeeded.</returns>
-    public static bool TryParse(ReadOnlySpan<char> s, out Snowflake result) => TryParse(s, null, out result);
-
-    /// <inheritdoc cref="TryParse(ReadOnlySpan{char}, out Snowflake)"/>
-    /// <param name="s">The characters to parse.</param>
-    /// <param name="provider">Ignored; parsing is always culture-invariant.</param>
-    /// <param name="result">The parsed identifier when successful.</param>
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, out Snowflake result)
+    public static bool TryParse(ReadOnlySpan<char> s, out Snowflake result)
     {
         if (ulong.TryParse(s, NumberStyles.None, CultureInfo.InvariantCulture, out var value))
         {
@@ -126,27 +109,39 @@ public readonly record struct Snowflake(ulong Value)
     /// <returns>The decimal representation.</returns>
     public override string ToString() => Value.ToString(CultureInfo.InvariantCulture);
 
-    /// <summary>Returns the identifier as invariant decimal digits; <paramref name="format"/> and <paramref name="formatProvider"/> are ignored.</summary>
-    /// <param name="format">Ignored.</param>
-    /// <param name="formatProvider">Ignored.</param>
-    /// <returns>The decimal representation.</returns>
-    public string ToString(string? format, IFormatProvider? formatProvider) => ToString();
+    static Snowflake IParsable<Snowflake>.Parse(string s, IFormatProvider? provider) => Parse(s);
 
-    /// <summary>Formats the identifier as invariant decimal characters; <paramref name="format"/> and <paramref name="provider"/> are ignored.</summary>
-    /// <param name="destination">The destination buffer.</param>
-    /// <param name="charsWritten">The number of characters written.</param>
-    /// <param name="format">Ignored.</param>
-    /// <param name="provider">Ignored.</param>
-    /// <returns><see langword="true"/> if the buffer was large enough.</returns>
-    public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider) =>
-        Value.TryFormat(destination, out charsWritten, default, CultureInfo.InvariantCulture);
+    static bool IParsable<Snowflake>.TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, out Snowflake result) =>
+        TryParse(s, out result);
 
-    /// <summary>Formats the identifier as invariant decimal UTF-8 digits; <paramref name="format"/> and <paramref name="provider"/> are ignored.</summary>
-    /// <param name="utf8Destination">The destination buffer.</param>
-    /// <param name="bytesWritten">The number of bytes written.</param>
-    /// <param name="format">Ignored.</param>
-    /// <param name="provider">Ignored.</param>
-    /// <returns><see langword="true"/> if the buffer was large enough.</returns>
-    public bool TryFormat(Span<byte> utf8Destination, out int bytesWritten, ReadOnlySpan<char> format, IFormatProvider? provider) =>
-        Value.TryFormat(utf8Destination, out bytesWritten, default, CultureInfo.InvariantCulture);
+    static Snowflake ISpanParsable<Snowflake>.Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => Parse(s);
+
+    static bool ISpanParsable<Snowflake>.TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, out Snowflake result) =>
+        TryParse(s, out result);
+
+    string IFormattable.ToString(string? format, IFormatProvider? formatProvider)
+    {
+        EnsureSupportedFormat(format);
+        return ToString();
+    }
+
+    bool ISpanFormattable.TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
+    {
+        EnsureSupportedFormat(format);
+        return Value.TryFormat(destination, out charsWritten, default, CultureInfo.InvariantCulture);
+    }
+
+    bool IUtf8SpanFormattable.TryFormat(Span<byte> utf8Destination, out int bytesWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
+    {
+        EnsureSupportedFormat(format);
+        return Value.TryFormat(utf8Destination, out bytesWritten, default, CultureInfo.InvariantCulture);
+    }
+
+    private static void EnsureSupportedFormat(ReadOnlySpan<char> format)
+    {
+        if (!(format.IsEmpty || format is "G" or "g" or "D" or "d"))
+        {
+            throw new FormatException($"Format '{format}' is not supported; use G or D.");
+        }
+    }
 }

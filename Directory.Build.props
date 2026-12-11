@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <FluxerRepositoryOwner>OWNER</FluxerRepositoryOwner>
+    <FluxerRepositoryName>fluxer-dotnet-sdk</FluxerRepositoryName>
     <Version>0.0.0</Version>
   </PropertyGroup>
 
@@ -22,8 +23,8 @@
     <Company>Fluxer.Sdk contributors</Company>
     <Copyright>Copyright (c) Fluxer.Sdk contributors</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/$(FluxerRepositoryOwner)/fluxer-dotnet-sdk</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/$(FluxerRepositoryOwner)/fluxer-dotnet-sdk</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/$(FluxerRepositoryOwner)/$(FluxerRepositoryName)</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/$(FluxerRepositoryOwner)/$(FluxerRepositoryName)</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>fluxer;bot;sdk;chat</PackageTags>
   </PropertyGroup>

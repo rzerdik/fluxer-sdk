@@ -7,9 +7,6 @@ Fluxer.Sdk.Snowflake.Deconstruct(out ulong Value) -> void
 Fluxer.Sdk.Snowflake.Equals(Fluxer.Sdk.Snowflake other) -> bool
 Fluxer.Sdk.Snowflake.Snowflake() -> void
 Fluxer.Sdk.Snowflake.Snowflake(ulong Value) -> void
-Fluxer.Sdk.Snowflake.ToString(string? format, System.IFormatProvider? formatProvider) -> string!
-Fluxer.Sdk.Snowflake.TryFormat(System.Span<byte> utf8Destination, out int bytesWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool
-Fluxer.Sdk.Snowflake.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool
 Fluxer.Sdk.Snowflake.Value.get -> ulong
 Fluxer.Sdk.Snowflake.Value.init -> void
 override Fluxer.Sdk.Snowflake.GetHashCode() -> int
@@ -24,11 +21,8 @@ static Fluxer.Sdk.Snowflake.operator <=(Fluxer.Sdk.Snowflake left, Fluxer.Sdk.Sn
 static Fluxer.Sdk.Snowflake.operator ==(Fluxer.Sdk.Snowflake left, Fluxer.Sdk.Snowflake right) -> bool
 static Fluxer.Sdk.Snowflake.operator >(Fluxer.Sdk.Snowflake left, Fluxer.Sdk.Snowflake right) -> bool
 static Fluxer.Sdk.Snowflake.operator >=(Fluxer.Sdk.Snowflake left, Fluxer.Sdk.Snowflake right) -> bool
-static Fluxer.Sdk.Snowflake.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Fluxer.Sdk.Snowflake
+static Fluxer.Sdk.Snowflake.Parse(System.ReadOnlySpan<char> s) -> Fluxer.Sdk.Snowflake
 static Fluxer.Sdk.Snowflake.Parse(string! s) -> Fluxer.Sdk.Snowflake
-static Fluxer.Sdk.Snowflake.Parse(string! s, System.IFormatProvider? provider) -> Fluxer.Sdk.Snowflake
-static Fluxer.Sdk.Snowflake.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Fluxer.Sdk.Snowflake result) -> bool
 static Fluxer.Sdk.Snowflake.TryParse(System.ReadOnlySpan<char> s, out Fluxer.Sdk.Snowflake result) -> bool
-static Fluxer.Sdk.Snowflake.TryParse(string? s, System.IFormatProvider? provider, out Fluxer.Sdk.Snowflake result) -> bool
 static Fluxer.Sdk.Snowflake.TryParse(string? s, out Fluxer.Sdk.Snowflake result) -> bool
 ~override Fluxer.Sdk.Snowflake.Equals(object obj) -> bool
