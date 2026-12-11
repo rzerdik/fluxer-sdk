@@ -112,7 +112,7 @@ jobs:
   docs:
     name: Publish docs
     needs: publish
-    if: ${{ needs.publish.result == 'success' }}
+    if: ${{ !cancelled() && needs.publish.result == 'success' }}
     permissions:
       contents: read
       pages: write
