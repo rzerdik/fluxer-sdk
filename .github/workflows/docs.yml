@@ -4,17 +4,11 @@ on:
   workflow_call:
     inputs:
       ref:
-        description: Git ref (for example a release tag) to build the docs from.
+        description: Release tag ref (refs/tags/...) to build the docs from. Empty builds the triggering ref.
         required: false
         type: string
         default: ""
   workflow_dispatch:
-    inputs:
-      ref:
-        description: Git ref (for example a release tag) to build the docs from. Empty means the selected ref.
-        required: false
-        type: string
-        default: ""
 
 permissions: {}
 
@@ -33,6 +27,15 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Validate ref
+        env:
+          DOCS_REF: ${{ inputs.ref }}
+        run: |
+          if [ -n "$DOCS_REF" ] && [[ "$DOCS_REF" != refs/tags/* ]]; then
+            echo "Docs ref '$DOCS_REF' must start with refs/tags/." >&2
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

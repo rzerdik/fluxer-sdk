@@ -81,6 +81,17 @@ release-please uses the `simple` release type, which updates `CHANGELOG.md`, the
 `Directory.Build.props` and a `version.txt` only if one already exists. This repository has none and
 does not need one.
 
+The `publish` job runs in the GitHub environment `nuget`. Repository admins must, once:
+
+- create the `nuget` environment and add required reviewers, so every publish needs approval;
+- bind the NuGet Trusted Publishing policy to that environment (workflow `release.yml`,
+  environment `nuget`).
+
+To re-publish an existing tag, run the Release workflow manually from `main` with the `tag` input
+(for example `v0.1.0-preview.1`). The tag must be a version tag that already exists; runs from other
+branches are skipped. The docs workflow's `ref` input is only available to `release.yml` calls and
+must be a `refs/tags/` ref; a manual docs run builds the selected branch.
+
 ## Generated code
 
 Never hand-edit `*.g.cs` files. Change the generator or its inputs and regenerate. Generated files
