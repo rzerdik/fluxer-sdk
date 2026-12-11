@@ -55,10 +55,10 @@ jobs:
 
       - name: Build docs
         if: matrix.os == 'ubuntu-latest'
-        run: dotnet docfx docs/docfx.json
+        run: dotnet docfx docs/docfx.json --warningsAsErrors
 
       - name: Test
-        run: dotnet test -c Release --no-build --coverage --coverage-output-format cobertura
+        run: dotnet test -c Release --no-build --coverage --coverage-output-format cobertura --results-directory artifacts/test-results
 
       - name: Coverage gate
         if: matrix.os == 'ubuntu-latest'

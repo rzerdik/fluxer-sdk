@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Merges the cobertura reports produced by `dotnet test --coverage` and fails
+# Merges the cobertura reports that `dotnet test --coverage --results-directory artifacts/test-results`
+# wrote (only that directory is read, so delete it first to avoid stale reports) and fails
 # when line coverage of src/ (generated *.g.cs excluded) drops below the threshold.
 # ReportGenerator's -minimumCoverageThresholds is a sponsor-only feature, so the
 # gate reads the merged JsonSummary instead and fails closed if it cannot.
@@ -16,7 +17,7 @@ dotnet tool restore
 rm -rf coverage
 
 dotnet reportgenerator \
-  "-reports:**/TestResults/**/*.cobertura.xml" \
+  "-reports:artifacts/test-results/**/*.cobertura.xml" \
   "-targetdir:coverage" \
   "-reporttypes:Cobertura;MarkdownSummaryGithub;Html;JsonSummary" \
   "-assemblyfilters:+Fluxer.Sdk.*;-Fluxer.Sdk.*.Tests" \
