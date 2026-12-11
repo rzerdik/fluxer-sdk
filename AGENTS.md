@@ -75,9 +75,9 @@ from `PublicAPI.Unshipped.txt` to `PublicAPI.Shipped.txt` by hand. release-pleas
 ## Releases
 
 release-please opens release pull requests automatically from Conventional Commits. Do not merge a
-release pull request before the first preview milestone is ready. The first release is cut as
-`0.1.0-preview.1` by adding a `Release-As: 0.1.0-preview.1` footer to a commit on `main`; without
-it the first `feat` would release `0.0.1`. After each release:
+release pull request before the first preview milestone is ready. The first release is
+`0.1.0-preview.1`, set by `initial-version` in `release-please-config.json` (release-please would
+otherwise default a first release to `1.0.0`). After each release:
 
 - add or update `PackageValidationBaselineVersion` so package validation compares against it;
 - move the `PublicAPI.Unshipped.txt` entries to `PublicAPI.Shipped.txt`.
