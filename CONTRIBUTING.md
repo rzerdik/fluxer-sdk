@@ -14,12 +14,14 @@ Thanks for helping improve Fluxer.Sdk. By participating you agree to the
 ## Commit messages and PR titles
 
 Use [Conventional Commits](https://www.conventionalcommits.org/). release-please derives versions
-and the CHANGELOG from them, and pull requests are squash-merged, so the PR title must follow the
-format too. Allowed types and scopes are in [AGENTS.md](AGENTS.md#commits-and-pull-requests).
+and the CHANGELOG from them. Project policy: PR titles must follow the format too, because
+maintainers squash-merge pull requests. Allowed types and scopes are in
+[AGENTS.md](AGENTS.md#commits-and-pull-requests).
 
 ## Standards
 
 Coding standards, testing conventions, PublicAPI file handling and the rule against hand-editing
 `*.g.cs` files are in [AGENTS.md](AGENTS.md). Significant design decisions are recorded as
-[architecture decision records](docs/adr/README.md); add one with your change. Security issues go through the
-[security policy](SECURITY.md), not public issues.
+[architecture decision records](docs/adr/README.md); add one when your change makes such a
+decision, not for every change. Security issues go through the [security policy](SECURITY.md), not
+public issues.

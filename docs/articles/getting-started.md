@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > Fluxer.Sdk has not been published yet. Installation instructions and a first-bot walkthrough
-> arrive with version 0.1.0.
+> arrive with the first preview release.
 
 ## Prerequisites
 

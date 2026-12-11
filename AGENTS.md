@@ -30,14 +30,16 @@ Run from the repository root. These mirror `.github/workflows/ci.yml`.
 | Check formatting | `dotnet format --verify-no-changes` |
 | Apply formatting | `dotnet format` |
 | Build | `dotnet build -c Release` |
-| Test | `dotnet test -c Release --no-build --coverage --coverage-output-format cobertura` |
+| Test | `dotnet test -c Release --no-build --coverage --coverage-output-format cobertura --results-directory artifacts/test-results` |
 | Coverage gate | `bash scripts/coverage.sh` |
 | Pack | `dotnet pack -c Release --no-build -o artifacts/packages` |
 | Restore tools | `dotnet tool restore` |
-| Build docs | `dotnet docfx docs/docfx.json` |
+| Build docs | `dotnet docfx docs/docfx.json --warningsAsErrors` |
 
 The coverage gate requires 85% line coverage over `src/`, excluding `*.g.cs`. Run it after the
-test command. The docs build must finish with zero warnings.
+test command, from the repository root. It reads only `artifacts/test-results/**/*.cobertura.xml`,
+so delete `artifacts/test-results` before a local run to avoid merging stale reports. The docs build
+fails on any warning, including API metadata warnings.
 
 ## Coding standards
 
@@ -64,6 +66,20 @@ test command. The docs build must finish with zero warnings.
 Public API is tracked with the PublicAPI analyzers. Add every new public member to the project's
 `PublicAPI.Unshipped.txt`; the build fails with RS0016 otherwise. At release time, move the entries
 from `PublicAPI.Unshipped.txt` to `PublicAPI.Shipped.txt` by hand. release-please does not do this.
+
+## Releases
+
+release-please opens release pull requests automatically from Conventional Commits. Do not merge a
+release pull request before the first preview milestone is ready. The first release is cut as
+`0.1.0-preview.1` by adding a `Release-As: 0.1.0-preview.1` footer to a commit on `main`; without
+it the first `feat` would release `0.0.1`. After each release:
+
+- add or update `PackageValidationBaselineVersion` so package validation compares against it;
+- move the `PublicAPI.Unshipped.txt` entries to `PublicAPI.Shipped.txt`.
+
+release-please uses the `simple` release type, which updates `CHANGELOG.md`, the `<Version>` in
+`Directory.Build.props` and a `version.txt` only if one already exists. This repository has none and
+does not need one.
 
 ## Generated code
 

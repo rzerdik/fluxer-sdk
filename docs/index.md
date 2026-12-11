@@ -5,8 +5,8 @@ title: Fluxer.Sdk
 # Fluxer.Sdk
 
 A modern .NET 10 SDK for building bots on [Fluxer](https://fluxer.com), the self-hostable chat
-platform. It covers the REST API, the gateway and webhooks, with a familiar high-level client,
-Native AOT compatibility and first-class Generic Host integration.
+platform. It will cover the REST API, the gateway and webhooks, with a familiar high-level client,
+and is designed for Native AOT compatibility and first-class Generic Host integration.
 
 > [!NOTE]
 > The SDK is under active development and has not been released yet. Packages are listed as

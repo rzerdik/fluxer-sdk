@@ -12,8 +12,8 @@ uses `compress=zstd-stream`, and Zstandard is in the base class library only fro
 ## Decision
 
 - Target `net10.0` only.
-- Every `src/` project sets `IsAotCompatible` (and is trimmable) from day one. CI publishes an AOT
-  sample bot and fails on any trim or AOT warning.
+- Every `src/` project sets `IsAotCompatible` (and is trimmable) from day one. CI will publish an AOT
+  sample bot once samples exist and fail on any trim or AOT warning.
 - No reflection-based serialization. JSON uses System.Text.Json source generation with
   `JsonSerializerContext` types, including for generated models.
 - Logging uses `LoggerMessage` source generators. Observability is built in: an
