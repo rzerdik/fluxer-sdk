@@ -18,6 +18,6 @@ Pre-release. The public API may change until 1.0.
 
 ## Links
 
-- Documentation: https://OWNER.github.io/fluxer-dotnet-sdk/
-- Source and issues: https://github.com/OWNER/fluxer-dotnet-sdk
+- Documentation: https://rzerdik.github.io/fluxer-sdk/
+- Source and issues: https://github.com/rzerdik/fluxer-sdk
 - License: MIT
