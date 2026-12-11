@@ -22,7 +22,7 @@ Approaches considered:
 
 Approach C, chosen by the user.
 
-- `tools/Fluxer.Sdk.Generator` (built on `Microsoft.OpenApi` v2+) reads `specs/openapi.json` and
+- `src/Fluxer.Sdk.Generator` (built on `Microsoft.OpenApi` v2+) reads `specs/openapi.json` and
   `specs/generator.json` and writes committed `*.g.cs` files under `src/Fluxer.Sdk.Rest/Generated/`.
 - It selects bot-token operations plus the unauthenticated webhook, instance and gateway operations.
 - Output is idiomatic: PascalCase names, resource clients per tag, `Snowflake`, extensible enum

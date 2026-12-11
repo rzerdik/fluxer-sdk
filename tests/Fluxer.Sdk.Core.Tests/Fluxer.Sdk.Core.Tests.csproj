@@ -1,7 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
-  <ItemGroup>
-    <ProjectReference Include="../../src/Fluxer.Sdk.Core/Fluxer.Sdk.Core.csproj" />
-  </ItemGroup>
-
-</Project>
