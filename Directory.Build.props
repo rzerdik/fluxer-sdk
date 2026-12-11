@@ -3,7 +3,7 @@
   <PropertyGroup>
     <FluxerRepositoryOwner>rzerdik</FluxerRepositoryOwner>
     <FluxerRepositoryName>fluxer-sdk</FluxerRepositoryName>
-    <Version>0.0.0</Version> <!-- x-release-please-version -->
+    <Version>0.1.0-preview.1</Version> <!-- x-release-please-version -->
   </PropertyGroup>
 
   <PropertyGroup>
