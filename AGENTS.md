@@ -6,17 +6,22 @@ repeating it.
 ## Repository layout
 
 ```
-src/            Fluxer.Sdk.Core (exists); .Rest, .Gateway, Fluxer.Sdk, .Hosting (planned)
-tests/          One test project per package (Fluxer.Sdk.Core.Tests exists)
-tools/          Fluxer.Sdk.Generator (planned)
+src/            All code: Fluxer.Sdk.slnx, src/Directory.Build.props, and every project
+                Fluxer.Sdk.Core, Fluxer.Sdk.Core.Tests (exist)
+                Fluxer.Sdk.Rest, .Gateway, Fluxer.Sdk, .Hosting (planned)
+                one *.Tests project per package, Fluxer.Sdk.Generator tool, samples
+                (*.Samples) and benchmarks (planned)
 specs/          Committed OpenAPI and gateway catalogs (planned)
-samples/        Sample bots, also the docs snippet source (planned)
 docs/           DocFX site (articles, api), specs and plans under docs/superpowers
 scripts/        Helper scripts (coverage.sh)
 .github/        Workflows, issue and PR templates, dependabot, CODEOWNERS
-root            Fluxer.Sdk.slnx, global.json, Directory.Build.props, Directory.Packages.props,
-                .editorconfig, nuget.config
+root            Repo-wide config only: global.json, Directory.Build.props,
+                Directory.Packages.props, .editorconfig, nuget.config, .config/dotnet-tools.json
 ```
+
+Projects named `*.Tests` are test projects (not packable, xUnit and Shouldly referenced);
+`src/Directory.Build.props` switches on that suffix via `IsTestProject`. All other projects under
+`src/` are libraries and get the packaging, AOT and PublicAPI settings.
 
 Design: `docs/superpowers/specs/2026-12-11-fluxer-sdk-design.md`.
 Architecture decisions: [docs/adr/README.md](docs/adr/README.md).
@@ -27,16 +32,16 @@ Run from the repository root. These mirror `.github/workflows/ci.yml`.
 
 | Task | Command |
 |---|---|
-| Check formatting | `dotnet format --verify-no-changes` |
-| Apply formatting | `dotnet format` |
-| Build | `dotnet build -c Release` |
-| Test | `dotnet test -c Release --no-build --coverage --coverage-output-format cobertura --results-directory artifacts/test-results` |
+| Check formatting | `dotnet format src/Fluxer.Sdk.slnx --verify-no-changes` |
+| Apply formatting | `dotnet format src/Fluxer.Sdk.slnx` |
+| Build | `dotnet build src/Fluxer.Sdk.slnx -c Release` |
+| Test | `dotnet test --solution src/Fluxer.Sdk.slnx -c Release --no-build --coverage --coverage-output-format cobertura --results-directory artifacts/test-results` |
 | Coverage gate | `bash scripts/coverage.sh` |
-| Pack | `dotnet pack -c Release --no-build -o artifacts/packages` |
+| Pack | `dotnet pack src/Fluxer.Sdk.slnx -c Release --no-build -o artifacts/packages` |
 | Restore tools | `dotnet tool restore` |
 | Build docs | `dotnet docfx docs/docfx.json --warningsAsErrors` |
 
-The coverage gate requires 85% line coverage over `src/`, excluding `*.g.cs`. Run it after the
+The coverage gate requires 85% line coverage over library code in `src/`, excluding test projects (`src/*.Tests`) and `*.g.cs`. Run it after the
 test command, from the repository root. It reads only `artifacts/test-results/**/*.cobertura.xml`,
 so delete `artifacts/test-results` before a local run to avoid merging stale reports. The docs build
 fails on any warning, including API metadata warnings.
@@ -47,8 +52,8 @@ fails on any warning, including API metadata warnings.
   `latest-recommended`, code style is enforced in the build.
 - File-scoped namespaces. Types are `sealed` unless designed for inheritance.
 - Async methods end in `Async` and take `CancellationToken` last. Use `ConfigureAwait(false)` in
-  `src/`. No sync-over-async.
-- Every `src/` project is AOT and trim compatible. Avoid reflection-based serialization.
+  library projects in `src/` (not `*.Tests` or samples). No sync-over-async.
+- Every library project in `src/` is AOT and trim compatible. Avoid reflection-based serialization.
 - Comments only where intent is not obvious. Every public member has a concise XML doc comment.
 - Package versions live only in `Directory.Packages.props`. The single package version is
   `<Version>` in `Directory.Build.props`.

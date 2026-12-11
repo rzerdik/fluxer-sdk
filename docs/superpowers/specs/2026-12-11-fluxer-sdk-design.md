@@ -250,6 +250,10 @@ root            Fluxer.Sdk.slnx, global.json, Directory.Build.props, Directory.P
                 SECURITY, CHANGELOG, AGENTS.md (+ CLAUDE.md pointing to it)
 ```
 
+> Update 2026-12-11: the solution (`Fluxer.Sdk.slnx`) and all test projects now live under `src/`
+> next to the libraries (for example `src/Fluxer.Sdk.Core.Tests`); the `tests/` directory no longer
+> exists. Future tools, samples and benchmarks also go in `src/`. Repo-wide config stays at the root.
+
 ### 6.2 Build and coding standards
 - `global.json` pins the .NET 10 SDK; central package management; `Nullable` enabled;
   `TreatWarningsAsErrors`; `AnalysisLevel latest-recommended`; deterministic + SourceLink +
