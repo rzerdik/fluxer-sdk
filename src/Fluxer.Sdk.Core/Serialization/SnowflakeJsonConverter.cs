@@ -43,8 +43,9 @@ public sealed class SnowflakeJsonConverter : JsonConverter<Snowflake>
 
     private static Snowflake ReadString(ref Utf8JsonReader reader)
     {
-        var parsed = reader.ValueIsEscaped
-            ? Snowflake.TryParse(reader.GetString(), out var escaped) ? escaped : (Snowflake?)null
+        // ValueSpan is empty for multi-segment input, so only the contiguous, unescaped case is parsed in place.
+        var parsed = reader.HasValueSequence || reader.ValueIsEscaped
+            ? Snowflake.TryParse(reader.GetString(), out var decoded) ? decoded : (Snowflake?)null
             : ulong.TryParse(reader.ValueSpan, NumberStyles.None, CultureInfo.InvariantCulture, out var value) ? new Snowflake(value) : null;
 
         return parsed ?? throw new JsonException("The JSON string is not a valid snowflake.");

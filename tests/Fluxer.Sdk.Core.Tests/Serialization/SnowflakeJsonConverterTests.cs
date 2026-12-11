@@ -1,3 +1,5 @@
+using System.Buffers;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -60,6 +62,65 @@ public sealed class SnowflakeJsonConverterTests
     public void Dictionary_key_rejects_invalid() =>
         Should.Throw<JsonException>(
             () => JsonSerializer.Deserialize("{\"x\":1}", TestJsonContext.Default.DictionarySnowflakeInt32));
+
+    [Fact]
+    public void Read_accepts_string_split_across_segments()
+    {
+        var reader = SplitReader("\"15299", "05932924878848\"");
+
+        JsonSerializer.Deserialize(ref reader, TestJsonContext.Default.Snowflake)
+            .ShouldBe(new Snowflake(1529905932924878848));
+    }
+
+    [Fact]
+    public void Read_rejects_invalid_string_split_across_segments()
+    {
+        Should.Throw<JsonException>(() =>
+        {
+            var reader = SplitReader("\"15x", "99\"");
+            JsonSerializer.Deserialize(ref reader, TestJsonContext.Default.Snowflake);
+        });
+    }
+
+    [Fact]
+    public void Read_rejects_overlong_string_split_across_segments()
+    {
+        Should.Throw<JsonException>(() =>
+        {
+            var reader = SplitReader("\"1234567890123", "45678901234567890\"");
+            JsonSerializer.Deserialize(ref reader, TestJsonContext.Default.Snowflake);
+        });
+    }
+
+    [Fact]
+    public void Dictionary_key_accepts_name_split_across_segments()
+    {
+        var reader = SplitReader("{\"15299", "05932924878848\":1}");
+
+        var result = JsonSerializer.Deserialize(ref reader, TestJsonContext.Default.DictionarySnowflakeInt32);
+
+        result.ShouldNotBeNull();
+        result[new Snowflake(1529905932924878848)].ShouldBe(1);
+    }
+
+    private static Utf8JsonReader SplitReader(string first, string second)
+    {
+        var head = new Segment(Encoding.UTF8.GetBytes(first));
+        var tail = head.Append(Encoding.UTF8.GetBytes(second));
+        return new Utf8JsonReader(new ReadOnlySequence<byte>(head, 0, tail, tail.Memory.Length));
+    }
+
+    private sealed class Segment : ReadOnlySequenceSegment<byte>
+    {
+        public Segment(byte[] data) => Memory = data;
+
+        public Segment Append(byte[] data)
+        {
+            var next = new Segment(data) { RunningIndex = RunningIndex + Memory.Length };
+            Next = next;
+            return next;
+        }
+    }
 }
 
 [JsonSerializable(typeof(Snowflake))]
