@@ -17,6 +17,9 @@ trim_trailing_whitespace = false
 [*.{cmd,bat,ps1,sln}]
 end_of_line = crlf
 
+[*.sln]
+indent_style = tab
+
 [*.cs]
 # Namespaces and usings
 csharp_style_namespace_declarations = file_scoped:warning
@@ -33,10 +36,10 @@ csharp_style_var_elsewhere = false:suggestion
 csharp_style_expression_bodied_methods = when_on_single_line:warning
 csharp_style_expression_bodied_constructors = false:suggestion
 csharp_style_expression_bodied_operators = when_on_single_line:warning
-csharp_style_expression_bodied_properties = true:warning
-csharp_style_expression_bodied_indexers = true:warning
-csharp_style_expression_bodied_accessors = true:warning
-csharp_style_expression_bodied_lambdas = true:suggestion
+csharp_style_expression_bodied_properties = when_on_single_line:warning
+csharp_style_expression_bodied_indexers = when_on_single_line:warning
+csharp_style_expression_bodied_accessors = when_on_single_line:warning
+csharp_style_expression_bodied_lambdas = when_on_single_line:suggestion
 csharp_style_expression_bodied_local_functions = when_on_single_line:suggestion
 
 # Naming: symbols
@@ -95,6 +98,8 @@ dotnet_diagnostic.CA2007.severity = warning
 
 [{tests,samples}/**.cs]
 dotnet_diagnostic.CA2007.severity = none
+# Test methods and sample entry points need not carry the Async suffix
+dotnet_naming_rule.async_methods_suffix.severity = none
 
 [tests/**.cs]
 # Underscored test method names
