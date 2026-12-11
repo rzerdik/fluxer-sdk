@@ -1,0 +1,46 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Never include bot tokens or other credentials. Report vulnerabilities privately (see SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Code or steps that reproduce the problem.
+      render: csharp
+  - type: input
+    id: sdk-version
+    attributes:
+      label: SDK version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: dotnet-version
+    attributes:
+      label: .NET version
+      description: Output of `dotnet --version`.
+      placeholder: 10.0.302
+    validations:
+      required: true
+  - type: input
+    id: fluxer-instance
+    attributes:
+      label: Fluxer instance and version
+      description: Host name and the version reported by /.well-known/fluxer.
+      placeholder: fluxer.com, 2026.1211.0
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or stack trace
+      render: text

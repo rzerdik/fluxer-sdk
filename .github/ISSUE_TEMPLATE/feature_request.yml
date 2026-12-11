@@ -1,0 +1,37 @@
+name: Feature request
+description: Propose a new capability or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that the SDK does not support well?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: The API or behaviour you would like, with a usage example if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: input
+    id: sdk-version
+    attributes:
+      label: SDK version
+      placeholder: 0.1.0
+  - type: input
+    id: dotnet-version
+    attributes:
+      label: .NET version
+      placeholder: 10.0.302
+  - type: input
+    id: fluxer-instance
+    attributes:
+      label: Fluxer instance and version
+      description: Only if the request depends on a specific instance or API version.

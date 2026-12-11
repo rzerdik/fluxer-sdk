@@ -1,0 +1,14 @@
+Fluxer.Sdk
+Copyright (c) 2026 Fluxer.Sdk contributors. Licensed under the MIT License (see LICENSE).
+
+Third-party notice
+
+The generated XML documentation and the files under `specs/` in this repository
+derive from the Fluxer OpenAPI document.
+
+  Source:    https://github.com/fluxerapp/fluxer
+  Copyright: Fluxer contributors
+  License:   AGPL-3.0
+
+The `specs/` directory is a development input only and is not shipped in any
+NuGet package.

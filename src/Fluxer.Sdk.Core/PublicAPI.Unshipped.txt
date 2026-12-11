@@ -1,0 +1,34 @@
+#nullable enable
+const Fluxer.Sdk.Snowflake.EpochMilliseconds = 1420070400000 -> long
+Fluxer.Sdk.Serialization.SnowflakeJsonConverter
+Fluxer.Sdk.Serialization.SnowflakeJsonConverter.SnowflakeJsonConverter() -> void
+override Fluxer.Sdk.Serialization.SnowflakeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Fluxer.Sdk.Snowflake
+override Fluxer.Sdk.Serialization.SnowflakeJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Fluxer.Sdk.Snowflake
+override Fluxer.Sdk.Serialization.SnowflakeJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Fluxer.Sdk.Snowflake value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Fluxer.Sdk.Serialization.SnowflakeJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter! writer, Fluxer.Sdk.Snowflake value, System.Text.Json.JsonSerializerOptions! options) -> void
+Fluxer.Sdk.Snowflake
+Fluxer.Sdk.Snowflake.CompareTo(Fluxer.Sdk.Snowflake other) -> int
+Fluxer.Sdk.Snowflake.CreatedAt.get -> System.DateTimeOffset
+Fluxer.Sdk.Snowflake.Deconstruct(out ulong Value) -> void
+Fluxer.Sdk.Snowflake.Equals(Fluxer.Sdk.Snowflake other) -> bool
+Fluxer.Sdk.Snowflake.Snowflake() -> void
+Fluxer.Sdk.Snowflake.Snowflake(ulong Value) -> void
+Fluxer.Sdk.Snowflake.Value.get -> ulong
+Fluxer.Sdk.Snowflake.Value.init -> void
+override Fluxer.Sdk.Snowflake.GetHashCode() -> int
+override Fluxer.Sdk.Snowflake.ToString() -> string!
+static Fluxer.Sdk.Snowflake.Epoch.get -> System.DateTimeOffset
+static Fluxer.Sdk.Snowflake.FromTimestamp(System.DateTimeOffset timestamp) -> Fluxer.Sdk.Snowflake
+static Fluxer.Sdk.Snowflake.implicit operator Fluxer.Sdk.Snowflake(ulong value) -> Fluxer.Sdk.Snowflake
+static Fluxer.Sdk.Snowflake.implicit operator ulong(Fluxer.Sdk.Snowflake id) -> ulong
+static Fluxer.Sdk.Snowflake.operator !=(Fluxer.Sdk.Snowflake left, Fluxer.Sdk.Snowflake right) -> bool
+static Fluxer.Sdk.Snowflake.operator <(Fluxer.Sdk.Snowflake left, Fluxer.Sdk.Snowflake right) -> bool
+static Fluxer.Sdk.Snowflake.operator <=(Fluxer.Sdk.Snowflake left, Fluxer.Sdk.Snowflake right) -> bool
+static Fluxer.Sdk.Snowflake.operator ==(Fluxer.Sdk.Snowflake left, Fluxer.Sdk.Snowflake right) -> bool
+static Fluxer.Sdk.Snowflake.operator >(Fluxer.Sdk.Snowflake left, Fluxer.Sdk.Snowflake right) -> bool
+static Fluxer.Sdk.Snowflake.operator >=(Fluxer.Sdk.Snowflake left, Fluxer.Sdk.Snowflake right) -> bool
+static Fluxer.Sdk.Snowflake.Parse(System.ReadOnlySpan<char> s) -> Fluxer.Sdk.Snowflake
+static Fluxer.Sdk.Snowflake.Parse(string! s) -> Fluxer.Sdk.Snowflake
+static Fluxer.Sdk.Snowflake.TryParse(System.ReadOnlySpan<char> s, out Fluxer.Sdk.Snowflake result) -> bool
+static Fluxer.Sdk.Snowflake.TryParse(string? s, out Fluxer.Sdk.Snowflake result) -> bool
+~override Fluxer.Sdk.Snowflake.Equals(object obj) -> bool
