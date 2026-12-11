@@ -84,13 +84,13 @@ jobs:
             .config/dotnet-tools.json
 
       - name: Build
-        run: dotnet build -c Release -p:ContinuousIntegrationBuild=true
+        run: dotnet build src/Fluxer.Sdk.slnx -c Release -p:ContinuousIntegrationBuild=true
 
       - name: Test
-        run: dotnet test -c Release --no-build
+        run: dotnet test --solution src/Fluxer.Sdk.slnx -c Release --no-build
 
       - name: Pack
-        run: dotnet pack -c Release --no-build -o artifacts/packages -p:ContinuousIntegrationBuild=true
+        run: dotnet pack src/Fluxer.Sdk.slnx -c Release --no-build -o artifacts/packages -p:ContinuousIntegrationBuild=true
 
       - name: NuGet login (Trusted Publishing)
         id: login

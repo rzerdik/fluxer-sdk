@@ -44,10 +44,10 @@ jobs:
 
       - name: Check formatting
         if: matrix.os == 'ubuntu-latest'
-        run: dotnet format --verify-no-changes
+        run: dotnet format src/Fluxer.Sdk.slnx --verify-no-changes
 
       - name: Build
-        run: dotnet build -c Release
+        run: dotnet build src/Fluxer.Sdk.slnx -c Release
 
       - name: Restore tools
         if: matrix.os == 'ubuntu-latest'
@@ -58,7 +58,7 @@ jobs:
         run: dotnet docfx docs/docfx.json --warningsAsErrors
 
       - name: Test
-        run: dotnet test -c Release --no-build --coverage --coverage-output-format cobertura --results-directory artifacts/test-results
+        run: dotnet test --solution src/Fluxer.Sdk.slnx -c Release --no-build --coverage --coverage-output-format cobertura --results-directory artifacts/test-results
 
       - name: Coverage gate
         if: matrix.os == 'ubuntu-latest'
@@ -70,7 +70,7 @@ jobs:
 
       - name: Pack
         if: matrix.os == 'ubuntu-latest'
-        run: dotnet pack -c Release --no-build -o artifacts/packages
+        run: dotnet pack src/Fluxer.Sdk.slnx -c Release --no-build -o artifacts/packages
 
       - name: Upload packages
         if: matrix.os == 'ubuntu-latest'
