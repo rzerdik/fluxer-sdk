@@ -1,0 +1,12 @@
+## Summary
+
+<!-- What changes and why. Link the issue: Closes #123 -->
+
+## Checklist
+
+- [ ] PR title follows Conventional Commits (see [AGENTS.md](../AGENTS.md#commits-and-pull-requests))
+- [ ] Tests added or updated; `dotnet test` and the coverage gate pass
+- [ ] `dotnet format --verify-no-changes` and `dotnet build -c Release` pass
+- [ ] New public members added to `PublicAPI.Unshipped.txt`
+- [ ] Docs and XML comments updated
+- [ ] No hand-edited `*.g.cs` files
