@@ -236,23 +236,21 @@ sealed class PingHandler : IEventHandler<MessageCreated>
 
 ### 6.1 Layout
 ```
-src/            Fluxer.Sdk.Core, .Rest, .Gateway, Fluxer.Sdk, .Hosting (later .Commands, .Voice)
-tests/          one test project per package, Fluxer.Sdk.Generator.Tests,
-                Fluxer.Sdk.IntegrationTests, Fluxer.Sdk.Benchmarks
-tools/          Fluxer.Sdk.Generator (generate, diff, report commands)
+src/            Fluxer.Sdk.slnx; libraries Fluxer.Sdk.Core, .Rest, .Gateway, Fluxer.Sdk, .Hosting
+                (later .Commands, .Voice); one <Project>.Tests per library;
+                Fluxer.Sdk.IntegrationTests, Fluxer.Sdk.Benchmarks; Fluxer.Sdk.Generator
+                (+ .Tests); *.Samples (PingBot, HostedBot, AotBot — also the docs snippet source)
 specs/          openapi.json, fluxer-version.json, generator.json, gateway-events.json,
                 instances/<host>.openapi.json (reference instance snapshot)
-samples/        PingBot, HostedBot, AotBot (later CommandsBot) — also the docs snippet source
 docs/           DocFX site (articles, api), adr/, superpowers/specs|plans
 .github/        workflows, ISSUE_TEMPLATE, PULL_REQUEST_TEMPLATE, dependabot.yml, CODEOWNERS
-root            Fluxer.Sdk.slnx, global.json, Directory.Build.props, Directory.Packages.props,
-                .editorconfig, nuget.config, README, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT,
+root            global.json, Directory.Build.props, Directory.Packages.props, .editorconfig,
+                nuget.config, scripts/, README, LICENSE, NOTICE, CONTRIBUTING, CODE_OF_CONDUCT,
                 SECURITY, CHANGELOG, AGENTS.md (+ CLAUDE.md pointing to it)
 ```
 
-> Update 2026-12-11: the solution (`Fluxer.Sdk.slnx`) and all test projects now live under `src/`
-> next to the libraries (for example `src/Fluxer.Sdk.Core.Tests`); the `tests/` directory no longer
-> exists. Future tools, samples and benchmarks also go in `src/`. Repo-wide config stays at the root.
+> Update 2026-12-11: all code — solution, libraries, tests, and future tools, samples and
+> benchmarks — lives under `src/`; there are no top-level `tests/`, `tools/` or `samples/` folders.
 
 ### 6.2 Build and coding standards
 - `global.json` pins the .NET 10 SDK; central package management; `Nullable` enabled;

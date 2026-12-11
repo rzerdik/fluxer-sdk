@@ -41,8 +41,8 @@ Run from the repository root. These mirror `.github/workflows/ci.yml`.
 | Restore tools | `dotnet tool restore` |
 | Build docs | `dotnet docfx docs/docfx.json --warningsAsErrors` |
 
-The coverage gate requires 85% line coverage over library code in `src/`, excluding test projects (`src/*.Tests`) and `*.g.cs`. Run it after the
-test command, from the repository root. It reads only `artifacts/test-results/**/*.cobertura.xml`,
+The coverage gate requires 85% line coverage over library code in `src/`, excluding test projects
+(`src/*.Tests`) and `*.g.cs`. Run it after the test command, from the repository root. It reads only `artifacts/test-results/**/*.cobertura.xml`,
 so delete `artifacts/test-results` before a local run to avoid merging stale reports. The docs build
 fails on any warning, including API metadata warnings.
 
