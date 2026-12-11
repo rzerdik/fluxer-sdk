@@ -49,6 +49,14 @@ jobs:
       - name: Build
         run: dotnet build -c Release
 
+      - name: Restore tools
+        if: matrix.os == 'ubuntu-latest'
+        run: dotnet tool restore
+
+      - name: Build docs
+        if: matrix.os == 'ubuntu-latest'
+        run: dotnet docfx docs/docfx.json
+
       - name: Test
         run: dotnet test -c Release --no-build --coverage --coverage-output-format cobertura
 
