@@ -30,3 +30,8 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    ignore:
+      # The SDK major is pinned to the target framework (net10.0); bump it deliberately.
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
