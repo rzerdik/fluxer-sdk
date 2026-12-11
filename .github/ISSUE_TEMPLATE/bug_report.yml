@@ -30,7 +30,7 @@ body:
     attributes:
       label: .NET version
       description: Output of `dotnet --version`.
-      placeholder: 10.0.302
+      placeholder: 10.0.404
     validations:
       required: true
   - type: input

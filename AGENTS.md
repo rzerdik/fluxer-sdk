@@ -48,8 +48,9 @@ fails on any warning, including API metadata warnings.
 
 ## Coding standards
 
-- Target `net10.0` only. `Nullable` enabled, warnings are errors, `AnalysisLevel` is
-  `latest-recommended`, code style is enforced in the build.
+- Target `net10.0` only. `Nullable` enabled, warnings are errors, code style is enforced in the
+  build. `LangVersion` is pinned to `14.0` and `AnalysisLevel` to `10.0-recommended` so a newer SDK
+  never changes the language or adds analyzer errors; raise them together with the target framework.
 - File-scoped namespaces. Types are `sealed` unless designed for inheritance.
 - Async methods end in `Async` and take `CancellationToken` last. Use `ConfigureAwait(false)` in
   library projects in `src/` (not `*.Tests` or samples). No sync-over-async.
